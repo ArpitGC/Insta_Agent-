@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Carousel Generator 🎨</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 Instagram Carousel Generator</h1>
+            <p class="subtitle">AI-Powered Content Creation with LangChain & Google Gemini</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Input Form -->
+            <div class="card">
+                <h2>Create Your Carousel</h2>
+                
+                <form id="carouselForm">
+                    <div class="form-group">
+                        <label for="topic">
+                            <span class="emoji">📝</span>
+                            What's your carousel topic?
+                        </label>
+                        <input 
+                            type="text" 
+                            id="topic" 
+                            name="topic" 
+                            placeholder="e.g., AI Content Creation Tips"
+                            required
+                            maxlength="100"
+                        >
+                        <small>Be specific! Example: "5 Instagram Growth Hacks for 2026"</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="num_pages">
+                            <span class="emoji">📄</span>
+                            Number of Pages
+                        </label>
+                        <input 
+                            type="number" 
+                            id="num_pages" 
+                            name="num_pages" 
+                            min="2" 
+                            max="10" 
+                            value="5"
+                            required
+                        >
+                        <input type="range" id="pageSlider" min="2" max="10" value="5" class="slider">
+                        <small>Instagram allows 2-10 images per carousel</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <span class="emoji">🎨</span>
+                            Choose Color Scheme
+                        </label>
+                        <div class="color-grid">
+                            <div class="color-option" data-color="purple">
+                                <input type="radio" name="color_scheme" value="purple" id="purple" checked>
+                                <label for="purple">
+                                    <div class="color-preview" style="background: linear-gradient(135deg, #6C5CE7, #A29BFE);"></div>
+                                    <span>Purple</span>
+                                </label>
+                            </div>
+                            
+                            <div class="color-option" data-color="blue">
+                                <input type="radio" name="color_scheme" value="blue" id="blue">
+                                <label for="blue">
+                                    <div class="color-preview" style="background: linear-gradient(135deg, #0984E3, #74B9FF);"></div>
+                                    <span>Blue</span>
+                                </label>
+                            </div>
+                            
+                            <div class="color-option" data-color="pink">
+                                <input type="radio" name="color_scheme" value="pink" id="pink">
+                                <label for="pink">
+                                    <div class="color-preview" style="background: linear-gradient(135deg, #FD79A8, #FDCB6E);"></div>
+                                    <span>Pink</span>
+                                </label>
+                            </div>
+                            
+                            <div class="color-option" data-color="green">
+                                <input type="radio" name="color_scheme" value="green" id="green">
+                                <label for="green">
+                                    <div class="color-preview" style="background: linear-gradient(135deg, #00B894, #55EFC4);"></div>
+                                    <span>Green</span>
+                                </label>
+                            </div>
+                            
+                            <div class="color-option" data-color="dark">
+                                <input type="radio" name="color_scheme" value="dark" id="dark">
+                                <label for="dark">
+                                    <div class="color-preview" style="background: linear-gradient(135deg, #2D3436, #FDCB6E);"></div>
+                                    <span>Dark</span>
+                                </label>
+                            </div>
+                            
+                            <div class="color-option" data-color="gradient">
+                                <input type="radio" name="color_scheme" value="gradient" id="gradient">
+                                <label for="gradient">
+                                    <div class="color-preview" style="background: linear-gradient(135deg, #FF6B6B, #4ECDC4);"></div>
+                                    <span>Gradient</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-generate" id="generateBtn">
+                        <span class="btn-text">✨ Generate Carousel</span>
+                        <span class="btn-loading" style="display: none;">
+                            <span class="spinner"></span> Generating...
+                        </span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results" class="card" style="display: none;">
+                <h2>✅ Your Carousel is Ready!</h2>
+                
+                <div id="resultContent">
+                    <!-- Dynamic content will be inserted here -->
+                </div>
+
+                <div class="action-buttons">
+                    <a id="downloadBtn" href="#" class="btn-download" download>
+                        📥 Download All Images (ZIP)
+                    </a>
+                    <button onclick="location.reload()" class="btn-secondary">
+                        🔄 Create Another
+                    </button>
+                </div>
+            </div>
+
+            <!-- Error Section -->
+            <div id="error" class="alert alert-error" style="display: none;">
+                <strong>❌ Error:</strong>
+                <span id="errorMessage"></span>
+            </div>
+
+            <!-- Loading Section -->
+            <div id="loading" class="loading-overlay" style="display: none;">
+                <div class="loading-content">
+                    <div class="spinner-large"></div>
+                    <h3>🤖 AI is working its magic...</h3>
+                    <p id="loadingMessage">Generating your carousel content...</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>
+                Built with ❤️ using 
+                <a href="https://python.langchain.com/" target="_blank">LangChain</a>, 
+                <a href="https://ai.google.dev/" target="_blank">Google Gemini</a>, 
+                and <a href="https://flask.palletsprojects.com/" target="_blank">Flask</a>
+            </p>
+            <p class="api-status">
+                <span id="apiStatus">Checking API status...</span>
+            </p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
